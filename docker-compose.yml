@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: semhit-pgvector
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-semhit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-semhit}
+      POSTGRES_DB: ${POSTGRES_DB:-semhit}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-semhit} -d ${POSTGRES_DB:-semhit}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - semhit_pgdata:/var/lib/postgresql/data
+
+volumes:
+  semhit_pgdata:

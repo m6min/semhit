@@ -1,6 +1,7 @@
 # Local-only project notes & roadmap
 roadmap_sem_cache.md
 AGENTS.md
+AI_LOG.md
 # Python bytecode & caches
 __pycache__/
 *.py[cod]

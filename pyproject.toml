@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "semhit"
+version = "0.1.0"
+description = "Safe & observable semantic cache for RAG pipelines"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+pg = [
+    "psycopg[binary,pool]>=3.2.0",
+    "pgvector>=0.3.6",
+]
+onnx = [
+    "onnxruntime>=1.19.0",
+    "tokenizers>=0.20.0",
+    "huggingface-hub>=0.25.0",
+    "numpy>=1.26.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+    "mypy>=1.12.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semhit"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["semhit"]
