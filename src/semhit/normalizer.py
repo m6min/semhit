@@ -18,8 +18,7 @@ _TR_UPPER_MAP = str.maketrans({"İ": "i", "I": "ı"})
 
 
 def normalize_query(text: str, lang: Language = "en") -> str:
-    """Normalize a query string for exact matching and stable hashing.
-    """
+    """Normalize a query string for exact matching and stable hashing."""
     text = unicodedata.normalize("NFKC", text)
     text = text.strip()
     if lang != "en":

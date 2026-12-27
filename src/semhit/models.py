@@ -6,6 +6,7 @@ from typing import Any, Literal
 CacheMode = Literal["active", "shadow", "exact_only"]
 HitSource = Literal["exact", "semantic"]
 
+
 @dataclass
 class CacheResponse:
     answer: str
@@ -29,6 +30,7 @@ class CacheResponse:
             metadata=dict(data.get("metadata") or {}),
         )
 
+
 @dataclass(frozen=True)
 class CacheHit:
     response: CacheResponse
@@ -38,10 +40,12 @@ class CacheHit:
     key_hash: str
     age_seconds: float
 
+
 @dataclass(frozen=True)
 class GuardResult:
     allowed: bool
     reason: str | None = None
+
 
 @dataclass
 class CacheStats:
