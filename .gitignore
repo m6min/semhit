@@ -1,0 +1,87 @@
+# Local-only project notes & roadmap
+roadmap_sem_cache.md
+AGENTS.md
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Packaging / build artifacts
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments & uv
+.venv/
+venv/
+ENV/
+env/
+.uv/
+
+# Testing, linting & type checking caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local models / ONNX / HuggingFace caches
+models/
+.cache/
+*.onnx
+*.onnx.data
+
+# Databases & local data volumes
+*.db
+*.sqlite
+*.sqlite3
+pgdata/
+
+# Logs
+*.log
+logs/
+
+# IDEs & editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
