@@ -24,9 +24,7 @@ class _BrokenStore:
     async def search_semantic(self, **kwargs: Any) -> list[SearchCandidate]:
         raise ConnectionError("database unreachable")
 
-    async def upsert(
-        self, entry: CacheEntry, query_embedding: list[float] | None = None
-    ) -> None:
+    async def upsert(self, entry: CacheEntry, query_embedding: list[float] | None = None) -> None:
         raise ConnectionError("database unreachable")
 
     async def invalidate(self, **kwargs: Any) -> int:

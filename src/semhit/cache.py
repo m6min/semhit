@@ -76,9 +76,13 @@ class SemanticCache:
         norm_q = normalize_query(query, lang=self._config.lang)
         key_hash = build_exact_key(norm_q)
         ctx = normalize_scope_value(context_key)
-        l0_key = L0LRUCache.make_key(namespace=self._config.namespace,
-            model_id=self._embedder.model_id, prompt_version=self._config.prompt_version,
-            context_key=ctx, key_hash=key_hash)
+        l0_key = L0LRUCache.make_key(
+            namespace=self._config.namespace,
+            model_id=self._embedder.model_id,
+            prompt_version=self._config.prompt_version,
+            context_key=ctx,
+            key_hash=key_hash,
+        )
 
         try:
             entry = self._l0.get(l0_key)
@@ -98,7 +102,7 @@ class SemanticCache:
                 self._metrics.exact_hits += 1
                 return self._entry_to_hit(entry=entry, source="exact", similarity=1.0)
 
-            if self.config.mode != "exact_only":
+            if self._config.mode != "exact_only":
                 vec = await self._embedder.embed(norm_q)
                 candidates = await self._store.search_semantic(
                     namespace=self._config.namespace,
@@ -108,7 +112,7 @@ class SemanticCache:
                     query_embedding=vec,
                     top_k=self._config.top_k,
                 )
-                if candidates and candidates[0].similarity >= self.config.threshold:
+                if candidates and candidates[0].similarity >= self._config.threshold:
                     self._metrics.semantic_hits += 1
                     return self._entry_to_hit(
                         candidates[0].entry,
@@ -118,7 +122,7 @@ class SemanticCache:
             self._metrics.misses += 1
             return None
         except Exception as exc:
-            if not self.config.fail_open:
+            if not self._config.fail_open:
                 raise
             self._metrics.errors_fail_open += 1
             logger.warning("semhit lookup failed (fail-open): %s", exc)
@@ -195,22 +199,29 @@ class SemanticCache:
         norm_q = normalize_query(query, lang=self._config.lang)
         key_hash = build_exact_key(norm_q)
         ctx = normalize_scope_value(context_key)
-        flight_key = (self._config.namespace, self._embedder.model_id, self._config.prompt_version,
-                    ctx, key_hash)
+        flight_key = (
+            self._config.namespace,
+            self._embedder.model_id,
+            self._config.prompt_version,
+            ctx,
+            key_hash,
+        )
+
         async def _resolve() -> CacheResponse:
-            hit = await self.lookup(query, context_key=ctx)
+            hit = await self.lookup(query, context_key=context_key)
             if hit is not None:
                 return hit.response
             response = await compute_fn()
             await self.store(
                 query,
                 response,
-                context_key=ctx,
+                context_key=context_key,
                 tags=tags,
                 metadata=metadata,
                 ttl_seconds=ttl_seconds,
             )
             return response
+
         response, coalesced = await self._singleflight.do(flight_key, _resolve)
         if coalesced:
             self._metrics.singleflight_coalesced += 1
